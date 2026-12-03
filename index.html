@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Csak neked, szeretettel ♡</title>
+
+    <style>
+        :root {
+            --pink: #fff0f5;
+            --rose: #b83260;
+            --deep: #9d214d;
+            --gold: #e8c98e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #21151a;
+            background: radial-gradient(ellipse at 50% 45%,
+                    #fff9fb 0%,
+                    #fff1f6 48%,
+                    #fdeaf1 100%);
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .frame {
+            width: min(100%, 1500px);
+            min-height: 94vh;
+            border: 1px solid rgba(220, 157, 178, .28);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 34px 20px 28px;
+            isolation: isolate;
+        }
+
+        .topline {
+            position: absolute;
+            left: 4.2%;
+            top: 30px;
+            color: #a87989;
+            font: 10px Arial, sans-serif;
+            letter-spacing: 3px;
+        }
+
+        .music {
+            position: absolute;
+            right: 4%;
+            top: 16px;
+            width: 42px;
+            height: 42px;
+            border: 1px solid #f0d7e0;
+            border-radius: 50%;
+            background: #fff8fb;
+            color: #8d3655;
+            font-size: 19px;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .hero {
+            margin-top: 85px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            color: #a77b89;
+            font: 10px Arial, sans-serif;
+            letter-spacing: 3.4px;
+            margin-bottom: 23px;
+        }
+
+        .eyebrow:before,
+        .eyebrow:after {
+            content: "";
+            display: inline-block;
+            width: 30px;
+            height: 1px;
+            background: #e4bdca;
+            vertical-align: middle;
+            margin: 0 13px;
+        }
+
+        h1 {
+            font-size: clamp(30px, 4.2vw, 52px);
+            font-weight: 400;
+            line-height: 1.16;
+        }
+
+        h1 span {
+            display: block;
+            color: var(--rose);
+            font-size: 1.32em;
+            margin-top: 8px;
+        }
+
+        /* AJÁNDÉK */
+
+        .stage {
+            width: min(520px, 90vw);
+            height: 340px;
+            position: relative;
+            margin: 44px auto 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .gift {
+            position: absolute;
+            bottom: 40px;
+            width: 224px;
+            height: 168px;
+            border-radius: 7px 7px 10px 10px;
+            background: linear-gradient(100deg,
+                    #e9a2b8,
+                    #f2b5c8 48%,
+                    #d985a3);
+            box-shadow: 0 20px 35px #bd52732a;
+            z-index: 2;
+            transition: .7s;
+        }
+
+        .gift:before {
+            content: "";
+            position: absolute;
+            left: calc(50% - 15px);
+            top: 0;
+            width: 30px;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    #a51f50,
+                    #c12e60,
+                    #9d1c49);
+        }
+
+        .lid {
+            position: absolute;
+            bottom: 197px;
+            width: 258px;
+            height: 39px;
+            border-radius: 7px;
+            background: linear-gradient(#f8c5d4, #e994b0);
+            z-index: 4;
+            box-shadow: 0 8px 18px #bd52732b;
+            transition: .9s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .ribbon-bow {
+            position: absolute;
+            bottom: 225px;
+            width: 100px;
+            height: 60px;
+            z-index: 5;
+            transition: .7s;
+        }
+
+        .ribbon-bow:before,
+        .ribbon-bow:after {
+            content: "";
+            position: absolute;
+            width: 43px;
+            height: 38px;
+            border: 10px solid #a91f50;
+            border-radius: 55% 55% 48% 48%;
+            top: 2px;
+        }
+
+        .ribbon-bow:before {
+            left: 5px;
+            transform: rotate(25deg);
+        }
+
+        .ribbon-bow:after {
+            right: 5px;
+            transform: rotate(-25deg);
+        }
+
+        .ribbon-bow i {
+            position: absolute;
+            left: 43px;
+            top: 24px;
+            width: 16px;
+            height: 48px;
+            background: #a91f50;
+            border-radius: 5px;
+        }
+
+        .open-button {
+            position: absolute;
+            bottom: -13px;
+            z-index: 6;
+            border: 0;
+            border-radius: 30px;
+            background: linear-gradient(110deg, #c33161, #a92250);
+            color: white;
+            padding: 17px 30px;
+            font: 14px Arial, sans-serif;
+            cursor: pointer;
+            box-shadow: 0 9px 22px #a9225033;
+            transition: .3s;
+        }
+
+        .open-button:hover {
+            transform: translateY(-4px);
+        }
+
+        .hint {
+            position: absolute;
+            bottom: -53px;
+            color: #a77b89;
+            font-size: 15px;
+            font-style: italic;
+            white-space: nowrap;
+        }
+
+        /* TULIPÁNCSOKOR */
+
+        .bouquet {
+            position: absolute;
+            z-index: 3;
+            bottom: 160px;
+            width: 290px;
+            height: 350px;
+            opacity: 0;
+            transform: translateY(95px) scale(.72);
+            transition:
+                opacity 1s .35s,
+                transform 1.15s cubic-bezier(.16, .85, .25, 1) .25s;
+            pointer-events: none;
+        }
+
+        .bouquet svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            filter: drop-shadow(0 8px 8px #9a526522);
+        }
+
+        /* ÜZENET */
+
+        .note {
+            width: min(590px, 94%);
+            text-align: center;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(20px);
+            max-height: 0;
+            overflow: hidden;
+            transition:
+                opacity .9s .85s,
+                transform .9s .85s,
+                max-height 1s .7s;
+        }
+
+        .note.show {
+            opacity: 1;
+            transform: translateY(0);
+            max-height: 600px;
+            overflow: visible;
+        }
+
+        .note h2 {
+            color: var(--rose);
+            font-weight: 400;
+            font-size: clamp(25px, 3vw, 39px);
+            line-height: 1.3;
+            margin: 8px 0 15px;
+            min-height: 1.3em;
+        }
+
+        .note p {
+            font-size: clamp(15px, 1.7vw, 19px);
+            line-height: 1.8;
+            margin: 12px auto;
+            max-width: 540px;
+            min-height: 1.8em;
+            white-space: pre-wrap;
+        }
+
+        .typing-cursor:after {
+            content: "|";
+            color: #b83260;
+            animation: blink .7s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .again {
+            margin-top: 26px;
+            border: 0;
+            background: transparent;
+            color: #a52b55;
+            font: 14px Georgia, serif;
+            cursor: pointer;
+            padding: 10px 15px;
+        }
+
+        .again:hover {
+            text-decoration: underline;
+        }
+
+        /* NYITOTT AJÁNDÉK */
+
+        .opened .gift {
+            opacity: .08;
+            transform: translateY(30px) scale(.95);
+        }
+
+        .opened .lid {
+            transform: translate(100px, -130px) rotate(23deg);
+            opacity: 0;
+        }
+
+        .opened .ribbon-bow {
+            opacity: 0;
+            transform: translateY(-100px) rotate(30deg);
+        }
+
+        .opened .bouquet {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .opened .open-button,
+        .opened .hint {
+            display: none;
+        }
+
+        /* HÁTTÉR ANIMÁCIÓK */
+
+        .floaty {
+            position: fixed;
+            z-index: 0;
+            pointer-events: none;
+            animation: drift linear forwards;
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translateY(0) rotate(0);
+                opacity: 0;
+            }
+
+            12% {
+                opacity: .75;
+            }
+
+            85% {
+                opacity: .55;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(35deg);
+                opacity: 0;
+            }
+        }
+
+        .twinkle {
+            position: fixed;
+            z-index: 0;
+            color: #e8c98e;
+            pointer-events: none;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: .2;
+                transform: scale(.7);
+            }
+
+            50% {
+                opacity: .8;
+                transform: scale(1.15);
+            }
+        }
+
+        .footer {
+            margin-top: auto;
+            padding-top: 35px;
+            color: #b38a98;
+            font: 10px Arial, sans-serif;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        @media(max-width:600px) {
+            .frame {
+                min-height: 94vh;
+                padding: 28px 12px 22px;
+            }
+
+            .topline {
+                font-size: 8px;
+                letter-spacing: 2px;
+                top: 22px;
+            }
+
+            .hero {
+                margin-top: 95px;
+            }
+
+            .eyebrow {
+                font-size: 8px;
+                letter-spacing: 2px;
+            }
+
+            .eyebrow:before,
+            .eyebrow:after {
+                width: 17px;
+                margin: 0 6px;
+            }
+
+            .stage {
+                height: 300px;
+                margin-top: 25px;
+            }
+
+            .gift {
+                width: 190px;
+                height: 145px;
+                bottom: 45px;
+            }
+
+            .lid {
+                width: 220px;
+                bottom: 177px;
+            }
+
+            .ribbon-bow {
+                bottom: 205px;
+            }
+
+            .bouquet {
+                width: 250px;
+                height: 310px;
+                bottom: 145px;
+            }
+
+            .open-button {
+                bottom: -7px;
+                padding: 15px 23px;
+                font-size: 13px;
+            }
+
+            .hint {
+                font-size: 13px;
+                bottom: -45px;
+            }
+
+            .footer {
+                font-size: 8px;
+                letter-spacing: 1.5px;
+            }
+        }
+
+        /* FINOM SZÉL MOZGATJA A VIRÁGCSOKROT */
+
+        .bouquet svg {
+            transform-origin: 50% 90%;
+            animation: flowerBreeze 8s ease-in-out infinite;
+        }
+
+        /* A virágszárak finom mozgása */
+        .bouquet svg>g:nth-of-type(1) {
+            transform-box: fill-box;
+            transform-origin: 50% 100%;
+            animation: stemBreeze 6s ease-in-out infinite;
+        }
+
+        /* A levelek lengedezése */
+        .bouquet svg>g:nth-of-type(2) {
+            transform-box: fill-box;
+            transform-origin: 50% 100%;
+            animation: leafBreeze 7s ease-in-out infinite;
+        }
+
+        /* A tulipánfejek mozgása */
+        .bouquet svg>g:nth-of-type(3) {
+            transform-box: fill-box;
+            transform-origin: 50% 100%;
+            animation: flowerHeads 8s ease-in-out infinite;
+        }
+
+        /* Az egész csokor */
+        @keyframes flowerBreeze {
+
+            0%,
+            100% {
+                transform: rotate(-1deg);
+            }
+
+            50% {
+                transform: rotate(1.5deg);
+            }
+        }
+
+        /* Szárak */
+        @keyframes stemBreeze {
+
+            0%,
+            100% {
+                transform: rotate(-1deg);
+            }
+
+            50% {
+                transform: rotate(1.2deg);
+            }
+        }
+
+        /* Levelek */
+        @keyframes leafBreeze {
+
+            0%,
+            100% {
+                transform: rotate(1deg);
+            }
+
+            50% {
+                transform: rotate(-1.5deg);
+            }
+        }
+
+        /* Virágfejek */
+        @keyframes flowerHeads {
+
+            0%,
+            100% {
+                transform: rotate(-1deg);
+            }
+
+            50% {
+                transform: rotate(1.8deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="frame" id="frame">
+
+        <div class="topline">
+            ♡ CSAK NEKED, SZERETETTEL
+        </div>
+
+        <button class="music" id="musicButton" title="Zene be/ki">
+            ♫
+        </button>
+
+        <header class="hero">
+            <div class="eyebrow">
+                EGY APRÓ AJÁNDÉK. EGY VÉGTELEN SZERETET.
+            </div>
+
+            <h1>
+                Egy kis meglepetés neked,
+                <span>Szerelmem! ♡</span>
+            </h1>
+        </header>
+
+        <section class="stage">
+
+            <div class="bouquet">
+                <svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg">
+
+                    <defs>
+                        <linearGradient id="stem" x2="1">
+                            <stop stop-color="#285b32" />
+                            <stop offset=".5" stop-color="#6e9a4e" />
+                            <stop offset="1" stop-color="#244b2c" />
+                        </linearGradient>
+
+                        <linearGradient id="pink" x2="1" y2="1">
+                            <stop stop-color="#fff0ee" />
+                            <stop offset=".55" stop-color="#eaa1b3" />
+                            <stop offset="1" stop-color="#b83d5a" />
+                        </linearGradient>
+
+                        <linearGradient id="red" x2="1" y2="1">
+                            <stop stop-color="#ef8994" />
+                            <stop offset=".45" stop-color="#b20e31" />
+                            <stop offset="1" stop-color="#650d28" />
+                        </linearGradient>
+
+                        <linearGradient id="white" x2="1" y2="1">
+                            <stop stop-color="#fffdf3" />
+                            <stop offset=".7" stop-color="#e9d8c9" />
+                            <stop offset="1" stop-color="#d5a8a9" />
+                        </linearGradient>
+                    </defs>
+
+                    <g fill="none" stroke="url(#stem)" stroke-width="5" stroke-linecap="round">
+                        <path d="M148 330 Q130 210 68 75" />
+                        <path d="M151 330 Q153 190 150 45" />
+                        <path d="M155 330 Q185 190 226 80" />
+                        <path d="M145 330 Q110 220 112 115" />
+                        <path d="M158 330 Q200 220 190 120" />
+                        <path d="M150 330 Q150 210 40 145" />
+                        <path d="M160 330 Q190 220 260 145" />
+                    </g>
+
+                    <g fill="#4d813f" stroke="#315d32" stroke-width="1.5">
+                        <path d="M125 245 Q55 205 68 160 Q119 174 125 245Z" />
+                        <path d="M170 250 Q238 195 244 157 Q188 173 170 250Z" />
+                        <path d="M140 285 Q75 268 83 225 Q126 231 140 285Z" />
+                        <path d="M163 286 Q221 258 224 220 Q180 230 163 286Z" />
+                        <path d="M133 210 Q90 170 99 137 Q133 157 133 210Z" />
+                        <path d="M174 211 Q205 167 196 135 Q164 159 174 211Z" />
+                    </g>
+
+                    <g>
+                        <g transform="translate(67 69)">
+                            <path d="M-21 7 Q-29 -17 -13 -27 Q-4 -9 0 -29 Q15 -17 22 7 Q19 30 0 32 Q-20 29 -21 7Z"
+                                fill="url(#red)" />
+                        </g>
+
+                        <g transform="translate(150 39)">
+                            <path d="M-23 8 Q-30 -17 -13 -30 Q-5 -12 0 -32 Q14 -17 23 8 Q20 31 0 34 Q-20 30 -23 8Z"
+                                fill="url(#red)" />
+                        </g>
+
+                        <g transform="translate(226 76)">
+                            <path d="M-21 7 Q-28 -16 -12 -27 Q-4 -10 1 -29 Q15 -16 22 7 Q19 29 0 32 Q-20 29 -21 7Z"
+                                fill="url(#pink)" />
+                        </g>
+
+                        <g transform="translate(111 112)">
+                            <path d="M-22 8 Q-28 -17 -13 -29 Q-4 -11 0 -30 Q14 -17 22 8 Q19 31 0 33 Q-20 30 -22 8Z"
+                                fill="url(#white)" />
+                        </g>
+
+                        <g transform="translate(190 117)">
+                            <path d="M-22 8 Q-28 -17 -13 -29 Q-4 -11 0 -30 Q14 -17 22 8 Q19 31 0 33 Q-20 30 -22 8Z"
+                                fill="url(#red)" />
+                        </g>
+
+                        <g transform="translate(42 143)">
+                            <path d="M-20 7 Q-27 -16 -12 -27 Q-4 -10 0 -29 Q14 -16 21 7 Q18 28 0 31 Q-19 28 -20 7Z"
+                                fill="url(#pink)" />
+                        </g>
+
+                        <g transform="translate(259 143)">
+                            <path d="M-20 7 Q-27 -16 -12 -27 Q-4 -10 0 -29 Q14 -16 21 7 Q18 28 0 31 Q-19 28 -20 7Z"
+                                fill="url(#white)" />
+                        </g>
+
+                        <g transform="translate(87 174)">
+                            <path d="M-18 7 Q-25 -14 -11 -24 Q-3 -8 0 -26 Q13 -14 19 7 Q17 26 0 29 Q-17 26 -18 7Z"
+                                fill="url(#red)" />
+                        </g>
+
+                        <g transform="translate(217 179)">
+                            <path d="M-18 7 Q-25 -14 -11 -24 Q-3 -8 0 -26 Q13 -14 19 7 Q17 26 0 29 Q-17 26 -18 7Z"
+                                fill="url(#pink)" />
+                        </g>
+
+                        <g transform="translate(148 145)">
+                            <path d="M-20 7 Q-27 -16 -12 -27 Q-4 -10 0 -29 Q14 -16 21 7 Q18 28 0 31 Q-19 28 -20 7Z"
+                                fill="url(#white)" />
+                        </g>
+                    </g>
+
+                    <path d="M116 255 Q150 269 185 252 L177 285 Q150 301 124 283Z" fill="#9e2546" />
+
+                    <path d="M120 262 Q150 275 181 260" stroke="#e9a1b1" stroke-width="3" fill="none" />
+
+                    <path d="M148 278 Q128 304 120 321 Q143 313 151 287" fill="#9e2546" />
+
+                    <path d="M157 278 Q177 304 185 319 Q163 311 154 287" fill="#b83260" />
+
+                    <g stroke="url(#stem)" stroke-width="4" stroke-linecap="round">
+                        <path d="M135 278 L143 350" />
+                        <path d="M145 280 L150 354" />
+                        <path d="M155 280 L158 352" />
+                        <path d="M165 278 L168 346" />
+                    </g>
+
+                </svg>
+            </div>
+
+            <div class="gift"></div>
+            <div class="lid"></div>
+            <div class="ribbon-bow"><i></i></div>
+
+            <button class="open-button" id="openButton">
+                🎁 Nyisd ki az ajándékod! 🎁
+            </button>
+
+            <div class="hint">
+                Valami igazán különleges vár rád...
+            </div>
+
+        </section>
+
+        <section class="note" id="note">
+
+            <h2 class="typing" id="titleText"></h2>
+
+            <p class="typing" id="firstText"></p>
+
+            <p class="typing" id="secondText"></p>
+
+            <button class="again" id="againButton">
+                ↻ Újra kinyitom 🌷
+            </button>
+
+        </section>
+
+        <div class="footer">
+            Minden apró részletben ott van a szeretetem.
+        </div>
+
+    </div>
+
+    <script>
+
+        /* ZENE */
+
+        const musicButton = document.getElementById("musicButton");
+
+        let audioContext = null;
+        let musicTimer = null;
+        let musicOn = false;
+        let noteIndex = 0;
+
+        const melody = [
+            261.63, 329.63, 392.00, 329.63,
+            293.66, 349.23, 440.00, 349.23,
+            261.63, 329.63, 392.00, 493.88,
+            440.00, 392.00, 329.63, 293.66
+        ];
+
+        function playTone(freq, start, duration, volume) {
+
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+
+            osc.type = "sine";
+            osc.frequency.value = freq;
+
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(volume, start + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+
+            osc.start(start);
+            osc.stop(start + duration + 0.03);
+        }
+
+        function musicStep() {
+
+            if (!musicOn || !audioContext) return;
+
+            const now = audioContext.currentTime;
+            const f = melody[noteIndex % melody.length];
+
+            playTone(f, now, 1.35, 0.035);
+
+            if (noteIndex % 4 === 0) {
+                playTone(f / 2, now, 1.8, 0.018);
+            }
+
+            noteIndex++;
+        }
+
+        async function toggleMusic() {
+
+            if (!audioContext) {
+
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+                if (!AudioCtx) return;
+
+                audioContext = new AudioCtx();
+            }
+
+            if (audioContext.state === "suspended") {
+                await audioContext.resume();
+            }
+
+            musicOn = !musicOn;
+
+            if (musicOn) {
+
+                musicButton.textContent = "♫";
+                musicStep();
+
+                musicTimer = setInterval(musicStep, 650);
+
+            } else {
+
+                musicButton.textContent = "♪";
+                clearInterval(musicTimer);
+            }
+        }
+
+        musicButton.addEventListener("click", toggleMusic);
+
+
+        /* GÉPELŐ ANIMÁCIÓ */
+
+        let typingTimers = [];
+        let typingRun = 0;
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function typeText(element, text, speed, runId) {
+
+            return new Promise(resolve => {
+
+                let i = 0;
+
+                element.textContent = "";
+                element.classList.add("typing-cursor");
+
+                const timer = setInterval(() => {
+
+                    if (runId !== typingRun) {
+                        clearInterval(timer);
+                        resolve();
+                        return;
+                    }
+
+                    element.textContent += text.charAt(i);
+                    i++;
+
+                    if (i >= text.length) {
+
+                        clearInterval(timer);
+                        element.classList.remove("typing-cursor");
+                        resolve();
+                    }
+
+                }, speed);
+
+                typingTimers.push(timer);
+
+            });
+        }
+
+        async function startWriting() {
+
+            const runId = typingRun;
+
+            const title = document.getElementById("titleText");
+            const first = document.getElementById("firstText");
+            const second = document.getElementById("secondText");
+
+            title.textContent = "";
+            first.textContent = "";
+            second.textContent = "";
+
+            await sleep(1600);
+
+            if (runId !== typingRun) return;
+
+            await typeText(
+                title,
+                "A világ leggyönyörűbb\nlányának! ❤️",
+                85,
+                runId
+            );
+
+            await sleep(500);
+
+            if (runId !== typingRun) return;
+
+            await typeText(
+                first,
+                "Ha minden alkalomért, amikor mosolyt csaltál az arcomra, adhatnék neked egy tulipánt, egy egész virágoskerted lenne.",
+                42,
+                runId
+            );
+
+            await sleep(700);
+
+            if (runId !== typingRun) return;
+
+            await typeText(
+                second,
+                "Köszönöm, hogy vagy nekem. Mindennél jobban szeretlek! ❤️",
+                55,
+                runId
+            );
+
+        }
+
+
+        /* AJÁNDÉK NYITÁSA */
+
+        const frame = document.getElementById("frame");
+
+        function openGift() {
+
+            typingRun++;
+
+            typingTimers.forEach(timer => clearInterval(timer));
+            typingTimers = [];
+
+            frame.classList.add("opened");
+
+            document.getElementById("note").classList.remove("show");
+
+            makeHearts(24);
+
+            if (!musicOn) {
+                toggleMusic();
+            }
+
+            setTimeout(() => {
+
+                if (frame.classList.contains("opened")) {
+
+                    document.getElementById("note").classList.add("show");
+
+                    startWriting();
+                }
+
+            }, 1200);
+
+        }
+
+
+        /* ÚJRA KINYITÁS */
+
+        function resetGift() {
+
+            typingRun++;
+
+            typingTimers.forEach(timer => clearInterval(timer));
+            typingTimers = [];
+
+            frame.classList.remove("opened");
+
+            document.getElementById("note").classList.remove("show");
+
+            document.getElementById("titleText").textContent = "";
+            document.getElementById("firstText").textContent = "";
+            document.getElementById("secondText").textContent = "";
+
+            makeHearts(9);
+
+        }
+
+        document.getElementById("openButton")
+            .addEventListener("click", openGift);
+
+        document.getElementById("againButton")
+            .addEventListener("click", resetGift);
+
+
+        /* LEBEGŐ SZÍVEK */
+
+        function makeHearts(count) {
+
+            const symbols = ["♡", "♥", "✧"];
+
+            for (let i = 0; i < count; i++) {
+
+                const el = document.createElement("span");
+
+                el.className = "floaty";
+
+                el.textContent = symbols[
+                    Math.floor(Math.random() * symbols.length)
+                ];
+
+                el.style.left = Math.random() * 100 + "vw";
+                el.style.bottom = "-25px";
+
+                el.style.fontSize =
+                    (12 + Math.random() * 13) + "px";
+
+                el.style.color =
+                    Math.random() > .25 ? "#e9a9bd" : "#e5c88f";
+
+                el.style.animationDuration =
+                    (7 + Math.random() * 7) + "s";
+
+                el.style.animationDelay =
+                    (Math.random() * 2) + "s";
+
+                document.body.appendChild(el);
+
+                setTimeout(() => el.remove(), 16000);
+
+            }
+        }
+
+
+        /* CSILLOGÁS */
+
+        function makeTwinkles() {
+
+            for (let i = 0; i < 12; i++) {
+
+                const el = document.createElement("span");
+
+                el.className = "twinkle";
+                el.textContent = "✧";
+
+                el.style.left = (5 + Math.random() * 90) + "%";
+                el.style.top = (5 + Math.random() * 88) + "%";
+
+                el.style.animationDelay =
+                    Math.random() * 3 + "s";
+
+                el.style.fontSize =
+                    (11 + Math.random() * 8) + "px";
+
+                document.body.appendChild(el);
+            }
+
+        }
+
+        makeTwinkles();
+
+        setInterval(() => makeHearts(2), 1700);
+
+    </script>
+
+</body>
+
+</html>
